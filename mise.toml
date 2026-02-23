@@ -1,0 +1,21 @@
+[tools]
+go = "1.24.0"
+"github:lucasew/workspaced" = "0.1.3"
+
+[tasks.install]
+run = "go mod download"
+
+[tasks.test]
+run = "go test ./..."
+
+[tasks.codegen]
+run = "echo 'No codegen'"
+
+[tasks.lint]
+run = "workspaced codebase lint"
+
+[tasks.fmt]
+run = "workspaced codebase format"
+
+[tasks.ci]
+depends = ["lint", "test"]
